@@ -76,13 +76,20 @@ export function getNoticeEndDate(noticeOrDate) {
   );
 }
 
+const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
+function toISTDateString(ts) {
+  return new Date(ts + IST_OFFSET_MS).toISOString().slice(0, 10);
+}
+
 /**
  * Check if a notice's end date has crossed.
+ * Closing date is inclusive for the entire day (IST); disappears starting the next day.
  */
 export function isNoticeEndCrossed(noticeOrDate) {
   const endTs = getNoticeEndDate(noticeOrDate);
   if (!endTs) return false;
-  return endTs < Date.now();
+  return toISTDateString(Date.now()) > toISTDateString(endTs);
 }
 
 /**
@@ -266,5 +273,35 @@ export async function fetchNoticeUrl(url) {
     });
   noticeUrlPromises.set(url, p);
   return p;
+}
+
+/**
+ * Fetch all paginated notice items for a given notice API endpoint.
+ */
+export async function fetchAllNoticePages(urlBase, limit = 100) {
+  const collected = [];
+  let page = 1;
+  let totalPages = 1;
+
+  do {
+    const separator = urlBase.includes("?") ? "&" : "?";
+    const response = await axios.get(`${urlBase}${separator}page=${page}&limit=${limit}`);
+    const payload = response?.data;
+    const items = Array.isArray(payload)
+      ? payload
+      : Array.isArray(payload?.data)
+        ? payload.data
+        : [];
+
+    if (items.length > 0) {
+      collected.push(...items);
+    }
+
+    totalPages = Number(payload?.totalPages) || 1;
+    if (items.length < limit) break;
+    page += 1;
+  } while (page <= totalPages);
+
+  return collected;
 }
 
