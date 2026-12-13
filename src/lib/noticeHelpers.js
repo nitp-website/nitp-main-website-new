@@ -82,10 +82,7 @@ function toISTDateString(ts) {
   return new Date(ts + IST_OFFSET_MS).toISOString().slice(0, 10);
 }
 
-/**
- * Check if a notice's end date has crossed.
- * Closing date is inclusive for the entire day (IST); disappears starting the next day.
- */
+
 export function isNoticeEndCrossed(noticeOrDate) {
   const endTs = getNoticeEndDate(noticeOrDate);
   if (!endTs) return false;

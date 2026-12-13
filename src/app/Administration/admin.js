@@ -1,616 +1,559 @@
-import { url } from "inspector"
-
-
 const Deans = [
   {
-   name: "Prof. Maheshwari Prasad Singh ",
-   designation: "Dean, Academic",
-   type: "dean.ac@nitp.ac.in",
-   url:"https://www.nitp.ac.in/profile/mps@nitp.ac.in",
-  },
-   {
-   name: "Prof. Prabhat Kumar",
-   designation: "Dean, Student Welfare",
-   type: "dean.sw@nitp.ac.in",
-   url:"https://www.nitp.ac.in/profile/prabhat@nitp.ac.in",
-  },
-  {
-   name: "Prof. Prakash Chandra",
-   designation: "Dean, Faculty Welfare",
-   type: "dean.fw@nitp.ac.in",
-   url:"https://www.nitp.ac.in/profile/prakash@nitp.ac.in",
-  },
-  {
-   name: "Prof. Ramesh Kumar",
-   designation: "Dean, Research & Consultancy",
-   type: "dean.rc@nitp.ac.in",
-   url:"https://www.nitp.ac.in/Department/EE/faculty/ramesh@nitp.ac.in",
-  },
-   {
-   name: "Prof. Sanjeev Sinha",
-   designation: "Dean, Planning & Development",
-   type: "dean.pd@nitp.ac.in",
-   url:"https://www.nitp.ac.in/profile/sanjeev@nitp.ac.in",
-  },
-   {
-   name: "Dr. Sanjay Kumar",
-   designation: "Dean Outreach & Alumni Affairs",
-  //  type: "dean.pd@nitp.ac.in",
-   url:"https://www.nitp.ac.in/profile/sanjay@nitp.ac.in",
-  }
-  ]
- 
- const AssDeans = [
-
-   {
-    name: "Prof. A. R. Quaff",
-    designation: "Associate Dean , Exam",
-    type: "examoffice@nitp.ac.in",
-    url: "https://www.nitp.ac.in/profile/arquaff@nitp.ac.in",
-   },
-      {
-    name: "Dr. Vimlesh Verma",
-    designation: "Associate Dean, Student Welfare",
-    type: "",
-    url: "https://www.nitp.ac.in/profile/vimlesh.verma@nitp.ac.in",
-   },
-     {
-    name: "Dr. Om Ji Shukla",
-    designation: "Associate Dean, Student Welfare",
-    type: "",
-     url: "https://www.nitp.ac.in/profile/omjishukla.me@nitp.ac.in",
-   },
-
-         {
-    name: "Dr. Subodh Srivastava",
-    designation: "Associate Dean, Student Welfare",
-    type: "",
-    url: "https://www.nitp.ac.in/profile/subodh@nitp.ac.in",
-   
-   },
-   {
-    name: "Dr. Abhimanyu Kumar",
-    designation: "Associate Dean, Student Welfare",
-    type: "",
-    url: "https://www.nitp.ac.in/profile/abhimanyu.cs@nitp.ac.in",
-   },
-    
-
- ]
-const BOG = [
- {
-  name: "Shri Ashok Kumar Modi",
-  designation: "Chairperson",
-  type: "Chief Managing Director, Eden Group, Kolkata",
- },
- {
-  name: "Prof. Pradip Kumar Jain",
-  designation: "Director, NIT Patna",
-  type: "Ex-Officio Member",
- },
- 
- {
-  name: "Member 1",
-  type: "The Joint Secretary or His Nominee,Ministry of Education, Govt. of India",
-  designation: "Member",
- },
- {
-  name: "Member 2",
-  type: "The Joint Secretary or His Nominee,Ministry of Education, Govt. of India",
-  designation: "Member",
- },
-
- {
-  name: "Prof. T.N. Singh",
-  type: "Director, IIT Patna",
-  designation: "Member",
- },
- {
-  name: "Prof. Ramesh Kumar",
-  type: "Professor, Dept. of Electrical Engineering & Dean (R&C), NIT Patna",
-  designation: "Member",
- },
- {
-  name: "Dr. Madhava Nand Pandey",
-  type: "Associate Professor, Dept. of Mechanical Engineering, NIT Patna",
-  designation: "Member",
- },
- {
-  name: "Dr. Asit Narayan",
-  type: "Registrar, NIT Patna",
-  designation: "Secretary",
- },
-]
-const BWC = [
- {
-  name: "Prof. Pradip Kumar Jain",
-  designation: "Director, NIT Patna",
-  type: "Chairperson, BWC, NIT Patna",
- },
- {
-  name: "Director (Finance)",
-  designation: "or his nominee Deptt. of Higher Education, Ministry of Education, GOI",
-  type: "Ex-Officio Member",
- },
- {
-  name: "Director or Deputy Secretary",
-  designation: "or his nominee Dealing with Finance of NITs in Ministry",
-  type: "Ex-Officio Member",
- },
- {
-  name: "Dr. Rajesh Kumar",
-  designation: "Professor Department of Civil Engineering IIT BHU",
-  type: "Member",
- },
- {
-  name: "Sri Ashok Kumar",
-  designation:
-   "Director (Operation) South Bihar Power Distribution Co. Ltd Patna",
-  type: "Member",
- },
- {
-  name: `Prof. Pijush Sammui`,
-  designation: `Dean (Planning & Development), NIT Patna`,
-  type: `Member`,
- },
- {
-  name: `Dr. Asit Narayan`,
-  designation: `Registrar, NIT Patna`,
-  type: `Secretary`,
- },
-]
-
-const IDC = [
- {
-  name: "Prof. Prabhat Kumar",
-  designation: "Dean (Student Welfare)",
-  type: "Ex-Officio Chairman",
-  url:"https://www.nitp.ac.in/profile/prabhat@nitp.ac.in"
- },
- {
-  name: "Dr. Bhabani S. Das",
-  designation: "Director's Nominee (SC/ST) representative",
-  type: "Member",
-  url:"https://www.nitp.ac.in/profile/bsd.ce@nitp.ac.in"
- },
- {
-  name: "Dr. Sangeeta Singh",
-  designation: "Senate Chairman's Nominee (Female nominee)",
-  type: "Member",
-  url:"https://www.nitp.ac.in/profile/sangeeta.singh@nitp.ac.in"
- },
- {
-  name: "",
-  designation:
-   "Chief Proctor or his nominee from the Proctorial Board",
-  type: "Ex-Officio Member",
- },
- {
-  name: "Dr. Asit Narayan",
-  designation: "Registrar",
-  type: "Ex-Officio Member",
- },
- {
-  name: "",
-  designation: "Associate Deans (SW) of the concerned campus",
-  type: "Ex-Officio Member",
- },
- {
-  name: "Dr. Bambam Kumar",
-  designation: "Chairman, Hostel Management Committee",
-  type: "Ex-Officio Member",
-  url:"https://www.nitp.ac.in/profile/bambam.ec@nitp.ac.in"
- },
- {
-  name: "",
-  designation: "HOD's of Concerned Department",
-  type: "Ex-Officio Member",
- },
- {
-  name: "",
-  designation: "Warden of the Hostel of Residence of which the student concerned is a boarder (if applicable)",
-  type: "Ex-Officio Member",
- },
- {
-  name: "Shri Jay Prakash Sharma",
-  designation: "Assistant Registrar (General Admin)",
-  type: "Ex-Officio Member Secretary",
- },
-
-
-]
-const FC = [
- {
-  name: "Prof. Pradip Kumar Jain",
-  designation: "Director, NIT Patna",
-  type: "Chairperson",
- },
- {
-  name: "Ms. Saumya Gupta",
-  designation: "JS (NITs) Department of Higher Education, Ministry of Education, Govt. of India",
-  type: "Member",
- },
- {
-  name: "Sri Narayan Singh Bisht",
-  designation: "Dy. Secretary (IFD) Department of Higher Education, Ministry of Education, Govt. of India",
-  type: "Member",
- },
- {
-  name: "Dr. T.N. Singh",
-  designation: "Director, IIT Patna",
-  type: "member",
- },
- {
-  name: "Dr. Asit Narayan",
-  designation: "Registrar, NIT Patna",
-  type: "Secretary",
- },
-]
-
-const director = [
- {
-  director: "something",
- },
-]
-
-const Senate = [
-  {
-    name: "Prof. P.K. Jain",
-    designation: "Director, NIT Patna",
-    type: "Chairman"
-  },
-  {
-    name: "Prof. Manoj Kumar",
-    designation: "Professor, Architecture and Planning",
-    type: "Member"
-  },
-  {
-    name: "Prof. L.B. Roy",
-    designation: "Professor, Civil Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. Sanjeev Sinha",
-    designation: "Professor, Civil Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. Ajay Kr Sinha",
-    designation: "Professor, Civil Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. S.S. Mishra",
-    designation: "Professor, Civil Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. Vivekanand Singh",
-    designation: "Professor, Civil Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. Ramakar Jha",
-    designation: "Professor, Civil Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. N.S. Maurya",
-    designation: "Professor, Civil Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. A.R. Quaff",
-    designation: "Professor, Civil Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. Anshuman Singh",
-    designation: "Professor, Civil Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. Baboo Rai",
-    designation: "Professor, Civil Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. Pijush Samui",
-    designation: "Professor, Civil Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. M.P. Singh",
-    designation: "Professor, Computer Science and Engineering",
-    type: "Member"
+    name: "Prof. Maheshwari Prasad Singh",
+    designation: "Dean, Academic",
+    type: "dean.ac@nitp.ac.in",
+    email: "mps@nitp.ac.in",
+    url: "/profile/mps@nitp.ac.in",
   },
   {
     name: "Prof. Prabhat Kumar",
-    designation: "Professor, Computer Science and Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. Ramesh Kumar",
-    designation: "Professor, Electrical Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. Bharat Gupta",
-    designation: "Professor, Electronics and Communication Engineering",
-    type: "Member"
-  },
-  {
-    name: "Prof. Om Prakash",
-    designation: "Professor, Mechanical Engineering",
-    type: "Member"
+    designation: "Dean, Student Welfare",
+    type: "dean.sw@nitp.ac.in",
+    email: "prabhat@nitp.ac.in",
+    url: "/profile/prabhat@nitp.ac.in",
   },
   {
     name: "Prof. Prakash Chandra",
-    designation: "Professor, Mechanical Engineering",
-    type: "Member"
+    designation: "Dean, Faculty Welfare",
+    type: "dean.fw@nitp.ac.in",
+    email: "prakash@nitp.ac.in",
+    url: "/profile/prakash@nitp.ac.in",
   },
   {
-    name: "Prof. A.N. Sinha",
-    designation: "Professor, Mechanical Engineering",
-    type: "Member"
-  },
-    {
-    name: "Prof. Samrat Mukherjee",
-    designation: "Professor, Applied Physics and Materials Engineering",
-    type: "Member"
-  },
-   {
-    name: "Prof. Gayadhar Pradhan",
-    designation: "Professor,  Electronics and Communication Engineering",
-    type: "Member"
-  },
-  //===============================
-  {
-    name: "Prof. Sunita Kumari",
-    designation: "Professor & HoD, Civil Engineering Dept.",
-    type: "Member"
-  },
-    {
-    name: "Prof. Amit Kumar",
-    designation: "Professor & HoD, Mechatronics and Automation Engineering Dept.",
-    type: "Member"
-  },
- {
-    name: "Dr. Amit Kumar Singh",
-    designation: "Associate Professor & HoD, Computer Science and Engineering Dept.",
-    type: "Member"
+    name: "Prof. Ramesh Kumar",
+    designation: "Dean, Research & Consultancy",
+    type: "dean.rc@nitp.ac.in",
+    email: "ramesh@nitp.ac.in",
+    url: "/profile/ramesh@nitp.ac.in",
   },
   {
-    name: "Dr. Anil Kumar Das",
-    designation: "Associate Professor & HoD, Mechanical Engineering Dept.",
-    type: "Member"
+    name: "Prof. Sanjeev Sinha",
+    designation: "Dean, Planning & Development",
+    type: "dean.pd@nitp.ac.in",
+    email: "sanjeev@nitp.ac.in",
+    url: "/profile/sanjeev@nitp.ac.in",
   },
   {
-    name: "Dr. Deepak Kumar Behera",
-    designation: "Associate Professor & HoD, Humanities & Social Sciences Dept.",
-    type: "Member"
+    name: "Dr. Sanjay Kumar",
+    designation: "Dean, Outreach & Alumni Affairs",
+    type: "dean.oa@nitp.ac.in",
+    email: "sanjay@nitp.ac.in",
+    url: "/profile/sanjay@nitp.ac.in",
   },
-  {
-    name: "Dr. Jayanta Ghosh",
-    designation: "Associate Professor & HoD, Electronics and Communication Engineering.",
-    type: "Member"
-  },
+];
 
-   {
-    name: "Dr. Rishi Kumar Jha",
-    designation: "Associate Professor & HoD, Mathematics and Computing Technology Dept.",
-    type: "Member"
+const AssDeans = [
+  {
+    name: "Prof. A. R. Quaff",
+    designation: "Associate Dean, Exam",
+    type: "examoffice@nitp.ac.in",
+    email: "arquaff@nitp.ac.in",
+    url: "/profile/arquaff@nitp.ac.in",
   },
   {
-    name: "Dr. Shailendra K. Mandal",
-    designation: "Associate Professor & HoD, Architecture and Planning Dept.",
-    type: "Member"
-  },
-  {
-    name: "Dr. Shivendra Kumar Jaiswal",
-    designation: "Associate Professor & HoD, Applied Physics and Material Engineering Dept.",
-    type: "Member"
-  },
-  {
-    name: "Dr.  Tasneem Parvin",
-    designation: "Associate Professor & HoD, Chemical Science and Technology Dept.",
-    type: "Member"
-  },
-    {
     name: "Dr. Vimlesh Verma",
-    designation: "Associate Professor & HoD, Electrical Engineering Dept.",
-    type: "Member"
-  },
-  //////////////////////////////////
-  
-  //===============================
-  {
-    name: "Prof. K.P. Singh",
-    designation: "Former Director, IIT BHU",
-    type: "Member"
+    designation: "Associate Dean, Student Welfare",
+    type: "Associate Dean",
+    email: "vimlesh.verma@nitp.ac.in",
+    url: "/profile/vimlesh.verma@nitp.ac.in",
   },
   {
-    name: "Prof. S.K. Singh",
-    designation: "Vice-Chancellor, LNMU, Darbhanga",
-    type: "Member"
+    name: "Dr. Om Ji Shukla",
+    designation: "Associate Dean, Student Welfare",
+    type: "Associate Dean",
+    email: "omjishukla.me@nitp.ac.in",
+    url: "/profile/omjishukla.me@nitp.ac.in",
   },
   {
-    name: "Prof. Pushplata Tripathi",
-    designation: "Former Pro-Vice Chancellor, Guru Gobind Singh Indraprastha University, New Delhi",
-    type: "Member"
+    name: "Dr. Subodh Srivastava",
+    designation: "Associate Dean, Student Welfare",
+    type: "Associate Dean",
+    email: "subodh@nitp.ac.in",
+    url: "/profile/subodh@nitp.ac.in",
+  },
+  {
+    name: "Dr. Abhimanyu Kumar",
+    designation: "Associate Dean, Student Welfare",
+    type: "Associate Dean",
+    email: "abhimanyu.cs@nitp.ac.in",
+    url: "/profile/abhimanyu.cs@nitp.ac.in",
+  },
+];
+
+const BOG = [
+  {
+    name: "Shri Ashok Kumar Modi",
+    designation: "Chief Managing Director, Eden Group, Kolkata",
+    type: "Chairperson",
+  },
+  {
+    name: "Prof. Pradip Kumar Jain",
+    designation: "Director, NIT Patna",
+    type: "Ex-Officio Member",
+    email: "pkjain@nitp.ac.in",
+  },
+  {
+    name: "Joint Secretary / Nominee",
+    designation: "Ministry of Education, Govt. of India",
+    type: "Member",
+  },
+  {
+    name: "Joint Secretary / Nominee",
+    designation: "Ministry of Education, Govt. of India",
+    type: "Member",
+  },
+  {
+    name: "Prof. T.N. Singh",
+    designation: "Director, IIT Patna",
+    type: "Member",
+  },
+  {
+    name: "Prof. Ramesh Kumar",
+    designation: "Professor, Dept. of Electrical Engineering & Dean (R&C), NIT Patna",
+    type: "Member",
+    email: "ramesh@nitp.ac.in",
+  },
+  {
+    name: "Dr. Madhava Nand Pandey",
+    designation: "Associate Professor, Dept. of Mechanical Engineering, NIT Patna",
+    type: "Member",
+    email: "mnpandey@nitp.ac.in",
   },
   {
     name: "Dr. Asit Narayan",
     designation: "Registrar, NIT Patna",
-    type: "Secretary"
-  }
-]
-const Jai = [
- {
-  name: "Prof. P. K. Jain",
-  designation:"Director, NIT Patna",
-  type: "Ex-Officio Chairman",
- },
- {
-  name: "Prof. Nityanand Singh Maurya ",
-  designation:"Professor, Civil Engineering Dept.",
-  type: "Member",
- },
- {
-  name:
-   "Prof. Prabhat Kumar ",
-   designation:"Professor, Computer Science and Engineering Dept.",
-  type: "Member",
- },
- {
-  name: "Prof. M.P. Singh  ",
-  designation:"Professor, Computer Science and Engineering Dept.",
-  type: "Member",
- },
- { name: "Prof. Samrat Mukherjee ", designation: "Professor, Physics Dept.", type: "Member" },
-  { name: "Prof. Bharat Gupta", designation: "Professor, Electronics and Communication Engineering Dept.", type: "Member" },
-  { name: "Prof. Abdur Rahman Quaff,", designation: "Civil Engineering Dept.", type: "Member" },
-  { name: "Prof. Baboo Rai", designation: "Professor, Civil Engineering Dept.", type: "Member" },
-  { name: "Prof. Anshuman Singh", designation: "Professor, Civil Engineering Dept.", type: "Member" },
-  { name: "Prof. Pijush Samui", designation: "Professor, Civil Engineering Dept.", type: "Member" },
-  { name: "Prof. Sunita Kumari", designation: "Professor, Civil Engineering Dept.", type: "Member" },
-  { name: "Prof. Amit Kumar", designation: "Professor, Mechanical Engineering Dept.", type: "Member" },
-  { name: "Prof. Manoj Kumar", designation: "Professor, Architecture Dept.", type: "Member" },
-  { name: "Prof. Fulena Rajak", designation: "Professor, Architecture Dept.", type: "Member" },
-  { name: "Prof. L. B. Roy", designation: "Professor, Civil Engineering Dept.", type: "Member" },
-  { name: "Prof. Sanjeev Sinha", designation: "Professor, Civil Engineering Dept.", type: "Member" },
-  { name: "Prof. Ajay Kumar Sinha", designation: "Professor, Civil Engineering Dept.", type: "Member" },
-  { name: "Prof. S. S. Mishra", designation: "Professor, Civil Engineering Dept.", type: "Member" },
-  { name: "Prof. Vivekanand Singh", designation: "Professor, Civil Engineering Dept.", type: "Member" },
-  { name: "Prof. Ramesh Kumar", designation: "Professor, Electrical Engineering Dept.", type: "Member" },
-  { name: "Prof. Sawal Kishore Singh", designation: "Mathematics Dept.", type: "Member" },
-  { name: "Prof. S. K. Verma", designation: "Professor, Mechanical Engineering Dept.", type: "Member" },
-  { name: "Prof. Om Prakash", designation: "Professor, Mechanical Engineering Dept.", type: "Member" },
-  { name: "Prof. Ramakar Jha", designation: "Professor, Civil Engineering Dept.", type: "Member" },
-  { name: "Prof. Prakash Chandra", designation: "Professor, Mechanical Engineering Dept.", type: "Member" },
-  { name: "Prof. A. N. Sinha", designation: "Professor, Mechanical Engineering Dept.", type: "Member" },
-  { name: "Prof. K. P. Singh", designation: "Former Director, IIT BHU", type: "External Member" },
-  { name: "Prof. S. K. Singh", designation: "Vice-Chancellor, LNMU, Darbhanga", type: "External Member" },
-  { name: "Prof. Pushplata Tripathi,", designation: "Pro-Vice Chancellor, Guru-Govind Singh Indraprastha University, New Delhi.", type: "External Member" },
-  { name: "Prof. Asit Narayan", designation: "Registrar, NIT Patna", type: "Ex-Officio Member Secretary" }
-]
+    type: "Secretary",
+    email: "registrar@nitp.ac.in",
+  },
+];
+
+const BWC = [
+  {
+    name: "Prof. Pradip Kumar Jain",
+    designation: "Director, NIT Patna",
+    type: "Chairperson, BWC",
+    email: "pkjain@nitp.ac.in",
+  },
+  {
+    name: "Director (Finance) or Nominee",
+    designation: "Deptt. of Higher Education, Ministry of Education, GOI",
+    type: "Ex-Officio Member",
+  },
+  {
+    name: "Director or Deputy Secretary",
+    designation: "Dealing with Finance of NITs, Ministry of Education, GOI",
+    type: "Ex-Officio Member",
+  },
+  {
+    name: "Dr. Rajesh Kumar",
+    designation: "Professor, Dept. of Civil Engineering, IIT BHU",
+    type: "Member",
+  },
+  {
+    name: "Sri Ashok Kumar",
+    designation: "Director (Operation), South Bihar Power Distribution Co. Ltd., Patna",
+    type: "Member",
+  },
+  {
+    name: "Prof. Pijush Samui",
+    designation: "Professor, Dept. of Civil Engineering, NIT Patna",
+    type: "Member",
+    email: "pijush@nitp.ac.in",
+  },
+  {
+    name: "Dr. Asit Narayan",
+    designation: "Registrar, NIT Patna",
+    type: "Secretary",
+    email: "registrar@nitp.ac.in",
+  },
+];
+
+const IDC = [
+  {
+    name: "Prof. Prabhat Kumar",
+    designation: "Dean (Student Welfare)",
+    type: "Ex-Officio Chairman",
+    email: "prabhat@nitp.ac.in",
+    url: "/profile/prabhat@nitp.ac.in",
+  },
+  {
+    name: "Dr. Bhabani S. Das",
+    designation: "Director's Nominee (SC/ST Representative)",
+    type: "Member",
+    email: "bsd.ce@nitp.ac.in",
+    url: "/profile/bsd.ce@nitp.ac.in",
+  },
+  {
+    name: "Dr. Sangeeta Singh",
+    designation: "Senate Chairman's Nominee (Female Nominee)",
+    type: "Member",
+    email: "sangeeta.singh@nitp.ac.in",
+    url: "/profile/sangeeta.singh@nitp.ac.in",
+  },
+  {
+    name: "Chief Proctor or Nominee",
+    designation: "From the Proctorial Board",
+    type: "Ex-Officio Member",
+  },
+  {
+    name: "Dr. Asit Narayan",
+    designation: "Registrar, NIT Patna",
+    type: "Ex-Officio Member",
+    email: "registrar@nitp.ac.in",
+  },
+  {
+    name: "Associate Deans (SW)",
+    designation: "Of the concerned campus",
+    type: "Ex-Officio Member",
+  },
+  {
+    name: "Dr. Bambam Kumar",
+    designation: "Chairman, Hostel Management Committee",
+    type: "Ex-Officio Member",
+    email: "bambam.ec@nitp.ac.in",
+    url: "/profile/bambam.ec@nitp.ac.in",
+  },
+  {
+    name: "HoD of Concerned Department",
+    designation: "Head of Department",
+    type: "Ex-Officio Member",
+  },
+  {
+    name: "Warden of Concerned Hostel",
+    designation: "Hostel of Residence of the student concerned (if applicable)",
+    type: "Ex-Officio Member",
+  },
+  {
+    name: "Shri Jay Prakash Sharma",
+    designation: "Assistant Registrar (General Admin)",
+    type: "Ex-Officio Member Secretary",
+    email: "jpsharma@nitp.ac.in",
+  },
+];
+
+const FC = [
+  {
+    name: "Prof. Pradip Kumar Jain",
+    designation: "Director, NIT Patna",
+    type: "Chairperson",
+    email: "pkjain@nitp.ac.in",
+  },
+  {
+    name: "Ms. Saumya Gupta",
+    designation: "JS (NITs), Dept. of Higher Education, Ministry of Education, GOI",
+    type: "Member",
+  },
+  {
+    name: "Sri Narayan Singh Bisht",
+    designation: "Dy. Secretary (IFD), Dept. of Higher Education, Ministry of Education, GOI",
+    type: "Member",
+  },
+  {
+    name: "Dr. T.N. Singh",
+    designation: "Director, IIT Patna",
+    type: "Member",
+  },
+  {
+    name: "Dr. Asit Narayan",
+    designation: "Registrar, NIT Patna",
+    type: "Secretary",
+    email: "registrar@nitp.ac.in",
+  },
+];
+
+// Updated as per Notice for 52nd Senate Meeting (NITP/RO/64/2026 dated 23.11.2026)
+export const SENATE_SECTIONS = {
+  chairman: [
+    {
+      name: "Prof. P.K. Jain",
+      designation: "Director, NIT Patna",
+      type: "Chairman",
+      email: "pkjain@nitp.ac.in",
+    },
+  ],
+  professors: [
+    {
+      name: "Prof. Manoj Kumar",
+      designation: "Professor, Architecture & Planning Dept.",
+      type: "Member",
+      email: "manoj@nitp.ac.in",
+    },
+    {
+      name: "Prof. L.B. Roy",
+      designation: "Professor, Civil Engineering Dept.",
+      type: "Member",
+      email: "lbroy@nitp.ac.in",
+    },
+    {
+      name: "Prof. Sanjeev Sinha",
+      designation: "Professor, Civil Engineering Dept.",
+      type: "Member",
+      email: "sanjeev@nitp.ac.in",
+    },
+    {
+      name: "Prof. Ajay Kr Sinha",
+      designation: "Professor, Civil Engineering Dept.",
+      type: "Member",
+      email: "aksinha@nitp.ac.in",
+    },
+    {
+      name: "Prof. S.S. Mishra",
+      designation: "Professor, Civil Engineering Dept.",
+      type: "Member",
+      email: "ssmishra@nitp.ac.in",
+    },
+    {
+      name: "Prof. Ramakar Jha",
+      designation: "Professor, Civil Engineering Dept.",
+      type: "Member",
+      email: "rj@nitp.ac.in",
+    },
+    {
+      name: "Prof. N.S. Maurya",
+      designation: "Professor, Civil Engineering Dept.",
+      type: "Member",
+      email: "nsmaurya@nitp.ac.in",
+    },
+    {
+      name: "Prof. A.R. Quaff",
+      designation: "Professor, Civil Engineering Dept.",
+      type: "Member",
+      email: "arquaff@nitp.ac.in",
+    },
+    {
+      name: "Prof. Anshuman Singh",
+      designation: "Professor, Civil Engineering Dept.",
+      type: "Member",
+      email: "asingh@nitp.ac.in",
+    },
+    {
+      name: "Prof. Baboo Rai",
+      designation: "Professor, Civil Engineering Dept.",
+      type: "Member",
+      email: "baboo.rai@nitp.ac.in",
+    },
+    {
+      name: "Prof. Sunita Kumari",
+      designation: "Professor, Civil Engineering Dept.",
+      type: "Member",
+      email: "sunitafce@nitp.ac.in",
+    },
+    {
+      name: "Prof. Pijush Samui",
+      designation: "Professor, Civil Engineering Dept.",
+      type: "Member",
+      email: "pijush@nitp.ac.in",
+    },
+    {
+      name: "Prof. M.P. Singh",
+      designation: "Professor, Computer Science and Engineering Dept.",
+      type: "Member",
+      email: "mps@nitp.ac.in",
+    },
+    {
+      name: "Prof. Prabhat Kumar",
+      designation: "Professor, Computer Science and Engineering Dept.",
+      type: "Member",
+      email: "prabhat@nitp.ac.in",
+    },
+    {
+      name: "Prof. Ramesh Kumar",
+      designation: "Professor, Electrical Engineering Dept.",
+      type: "Member",
+      email: "ramesh@nitp.ac.in",
+    },
+    {
+      name: "Prof. Bharat Gupta",
+      designation: "Professor, Electronics and Communication Engineering",
+      type: "Member",
+      email: "bharat@nitp.ac.in",
+    },
+    {
+      name: "Prof. Gayadhar Pradhan",
+      designation: "Professor, Electronics and Communication Engineering",
+      type: "Member",
+      email: "gdp@nitp.ac.in",
+    },
+    {
+      name: "Prof. Om Prakash",
+      designation: "Professor, Mechanical Engineering Dept.",
+      type: "Member",
+      email: "om.prakash@nitp.ac.in",
+    },
+    {
+      name: "Prof. Prakash Chandra",
+      designation: "Professor, Mechanical Engineering Dept.",
+      type: "Member",
+      email: "prakash@nitp.ac.in",
+    },
+    {
+      name: "Prof. A.N. Sinha",
+      designation: "Professor, Mechanical Engineering Dept.",
+      type: "Member",
+      email: "ansinha@nitp.ac.in",
+    },
+    {
+      name: "Prof. Amit Kumar",
+      designation: "Professor, Mechanical Engineering Dept.",
+      type: "Member",
+      email: "amit@nitp.ac.in",
+    },
+    {
+      name: "Prof. Samrat Mukherjee",
+      designation: "Professor, Applied Physics and Materials Engineering Dept.",
+      type: "Member",
+      email: "samrat@nitp.ac.in",
+    },
+  ],
+  educationists: [
+    {
+      name: "Prof. Seema Joshi",
+      designation: "Prof. of Economics (Ph.D in Economics), Dept. of Commerce, Delhi University",
+      type: "Member (Educationist of Repute)",
+    },
+    {
+      name: "Prof. S.K. Singh",
+      designation: "Dept. of CSE, IIT BHU, Varanasi",
+      type: "Member (Educationist of Repute)",
+    },
+    {
+      name: "Prof. Gaurav Bhatnagar",
+      designation: "Dept. of Mathematics, IIT Jodhpur",
+      type: "Member (Educationist of Repute)",
+    },
+  ],
+  secretary: [
+    {
+      name: "Dr. Asit Narayan",
+      designation: "Registrar (ex-officio), NIT Patna",
+      type: "Secretary to Senate",
+      email: "registrar@nitp.ac.in",
+    },
+  ],
+};
+
+const Senate = [
+  ...SENATE_SECTIONS.chairman,
+  ...SENATE_SECTIONS.professors,
+  ...SENATE_SECTIONS.educationists,
+  ...SENATE_SECTIONS.secretary,
+];
 
 const ServiceUNIT = [
-{
-  designation: "CCIS",
-  type: "Head",
-  name: "Prof. Prabhat Kumar",
- },
-
- {
-  name: "Prof. M P Singh",
-  type: "Chief Investigator",
-  designation: " E&ICT Academy Phase II",
- },
-
-
-{
-  name: "Prof. Bharat Gupta",
-  type: "Professor",
-  designation: "Prof Incharge (Incubation Centre); Co-PI (Procurement)"
-},
-  
- {
-  designation: "PI (Procurement)",
-  type: "Chairman (Health Centre)",
-  name: "Prof. Prakash Chandra",
- },
- {
-  designation: "Addl. PI (Procurement)",
-  type: "Nodal Officer – IPR,Nodal Officer – IoE,Nodal Officer – BIS",
-  name: "Prof. Amit Kumar",
- },
-
-{
-  name: "Dr. Shailendra K. Mandal",
-  type: "Associate Professor",
-  designation: " PI - Library"
-},
-
-{
-  name: "Dr. Vimlesh Verma",
-  type: "Associate Professor",
-  designation: " PI – EMU"
-},
-{
-  name: "Dr. Amit Kumar Singh",
-  type: "Associate Professor",
-  designation: "PI – International Affairs; Chief Vigilance Officer, ERP"
-},
   {
-  name: "Dr. Suddhasil De",
-  type: "Assistant Professor",
-  designation: "Co-PI(ERP)"
-},
-  
-{
-  name: "Dr. B. Balaji Naik",
-  type: "Assistant Professor",
-  designation: "Co-PI(ERP)"
-},
-  
- {
-  name: "Prof. Bharat Gupta",
-  type: "Prof. In-charge",
-  designation: "Training and Placement",
- }, 
-  
-{
-  name: "Dr. Chetan Kumar Hirwani",
-  type: "Assistant Professor",
-  designation: " T & P Officer"
-},
-    {
-  name: "Dr. Ajay Kumar",
-  type: "Associate Professor",
-  designation: " Chairman (HMC  Ashok Rajpath Campus), Asst. PI (T&P)"
-},
-  
-{
-  name: "Dr. S K Tripathy",
-  type: "Assistant Professor",
-  designation: " Asst. PI (T&P)"
-},
-
-
-{
-  name: "Dr. Om Ji Shukla",
-  type: "Assistant Professor",
-  designation: "PI – E-Cell; Coordinator – Unnat Bharat"
-},
-
+    name: "Prof. Prabhat Kumar",
+    designation: "Head, CCIS",
+    type: "Head",
+    email: "prabhat@nitp.ac.in",
+  },
   {
-  name: "Dr.Mukesh Kumar",
-  type: "Assistant Professor",
-  designation: "PI Security- Bihta Campus"
-},
-
-
- {
-  name: "Dr. Bambam Kumar",
-  type: "Assistant Professor",
-  designation: " Chairman (HMC Bihta Campus), Asst. EE (ESU)"
-},
-
-
-
-]
+    name: "Prof. M P Singh",
+    designation: "Chief Investigator, E&ICT Academy Phase II",
+    type: "Chief Investigator",
+    email: "mps@nitp.ac.in",
+  },
+  {
+    name: "Prof. Bharat Gupta",
+    designation: "Prof. In-charge (Incubation Centre); Co-PI (Procurement)",
+    type: "Professor",
+    email: "bharat@nitp.ac.in",
+  },
+  {
+    name: "Prof. Prakash Chandra",
+    designation: "PI (Procurement); Chairman (Health Centre)",
+    type: "Professor",
+    email: "prakash@nitp.ac.in",
+  },
+  {
+    name: "Prof. Amit Kumar",
+    designation: "Addl. PI (Procurement); Nodal Officer – IPR, IoE & BIS",
+    type: "Professor",
+    email: "amit@nitp.ac.in",
+  },
+  {
+    name: "Dr. Shailendra K. Mandal",
+    designation: "PI - Library",
+    type: "Associate Professor",
+    email: "shailendra@nitp.ac.in",
+  },
+  {
+    name: "Dr. Vimlesh Verma",
+    designation: "PI – EMU",
+    type: "Associate Professor",
+    email: "vimlesh.verma@nitp.ac.in",
+  },
+  {
+    name: "Dr. Amit Kumar Singh",
+    designation: "PI – International Affairs; Chief Vigilance Officer; ERP",
+    type: "Associate Professor",
+    email: "amit.singh@nitp.ac.in",
+  },
+  {
+    name: "Dr. Suddhasil De",
+    designation: "Co-PI (ERP)",
+    type: "Assistant Professor",
+    email: "suddhasil@nitp.ac.in",
+  },
+  {
+    name: "Dr. B. Balaji Naik",
+    designation: "Co-PI (ERP)",
+    type: "Assistant Professor",
+    email: "balaji.cs@nitp.ac.in",
+  },
+  {
+    name: "Prof. Bharat Gupta",
+    designation: "Prof. In-charge, Training and Placement",
+    type: "Prof. In-charge",
+    email: "bharat@nitp.ac.in",
+  },
+  {
+    name: "Dr. Chetan Kumar Hirwani",
+    designation: "T & P Officer",
+    type: "Assistant Professor",
+    email: "chetank.me@nitp.ac.in",
+  },
+  {
+    name: "Dr. Ajay Kumar",
+    designation: "Chairman (HMC Ashok Rajpath Campus); Asst. PI (T&P)",
+    type: "Associate Professor",
+    email: "arajay@nitp.ac.in",
+  },
+  {
+    name: "Dr. S K Tripathy",
+    designation: "Asst. PI (T&P)",
+    type: "Assistant Professor",
+    email: "stripathy.cs@nitp.ac.in",
+  },
+  {
+    name: "Dr. Om Ji Shukla",
+    designation: "PI – E-Cell; Coordinator – Unnat Bharat",
+    type: "Assistant Professor",
+    email: "omjishukla.me@nitp.ac.in",
+  },
+  {
+    name: "Dr. Mukesh Kumar",
+    designation: "PI Security - Bihta Campus",
+    type: "Assistant Professor",
+    email: "mukesh.kumar@nitp.ac.in",
+  },
+  {
+    name: "Dr. Bambam Kumar",
+    designation: "Chairman (HMC Bihta Campus); Asst. EE (ESU)",
+    type: "Assistant Professor",
+    email: "bambam.ec@nitp.ac.in",
+  },
+];
 
 const Admin = [
-    { data: "fc", content: FC },
-    { data: "deans", content: Deans },
-    { data: "bog", content: BOG },
-    { data: "bwc", content: BWC },
-    { data: "idc", content: IDC },
-    { data: "director", content: director },
-    { data: "senate", content: Senate },
-    { data: "serviceunit", content: ServiceUNIT },
-    { data:"assdeans",content:AssDeans},
-  ];
-  
+  { data: "fc", content: FC },
+  { data: "deans", content: Deans },
+  { data: "bog", content: BOG },
+  { data: "bwc", content: BWC },
+  { data: "idc", content: IDC },
+  { data: "senate", content: Senate },
+  { data: "serviceunit", content: ServiceUNIT },
+  { data: "assdeans", content: AssDeans },
+];
+
 export default Admin;

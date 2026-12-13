@@ -1,32 +1,82 @@
-import React from "react";
-import Admincard from "../Admincard";
-import Admin from "../admin";
-import "../style.css";
+"use client";
+import React, { useMemo } from "react";
+import AdminPageShell, { AdminSectionGrid } from "../components/AdminPageShell";
+import { SENATE_SECTIONS } from "../admin";
+import { enrichMemberWithDirectory, getProfilePath, useAdminDirectory } from "../adminApi";
 
 const SenatePage = () => {
-  // Find the Senate data from the Admin array
-  const senateData = Admin.find((item) => item.data === "senate").content;
+  const directory = useAdminDirectory();
+
+  const chairman = useMemo(
+    () => SENATE_SECTIONS.chairman.map((m) => enrichMemberWithDirectory(m, directory)),
+    [directory]
+  );
+
+  const professors = useMemo(
+    () => SENATE_SECTIONS.professors.map((m) => enrichMemberWithDirectory(m, directory)),
+    [directory]
+  );
+
+  const specialInvitees = useMemo(() => {
+    return (directory.facultyList || [])
+      .filter(
+        (f) =>
+          /\bhod\b/i.test(f.designation || "") ||
+          /\bhod\b/i.test(f.academic_responsibility || "")
+      )
+      .sort((a, b) => (a.department || "").localeCompare(b.department || ""))
+      .map((f) => ({
+        name: f.name,
+        designation: f.designation,
+        department: f.department,
+        email: f.email,
+        image: f.image,
+        type: "Special Invitee (HoD)",
+        url: getProfilePath(f.email),
+      }));
+  }, [directory.facultyList]);
+
+  const educationists = useMemo(
+    () => SENATE_SECTIONS.educationists.map((m) => enrichMemberWithDirectory(m, directory)),
+    [directory]
+  );
+
+  const secretary = useMemo(
+    () => SENATE_SECTIONS.secretary.map((m) => enrichMemberWithDirectory(m, directory)),
+    [directory]
+  );
 
   return (
-    <div className="md:p-4">
-      <h1 className="text-2xl text-center pt-5 pb-7 md:pb-0 md:pt-10 text-red-900 font-bold">Senate</h1>
-      <div className="admincarddiv items-center justify-center">
-        {senateData.map((item, idx) => (
-          <div key={idx}>
-            <Admincard
-              name={item.name}
-              designation={item.designation}
-              type={item.type}
-            />
-          </div>
-        ))}
-      </div>
-    </div>
+    <AdminPageShell
+      title="Senate"
+      subtitle="Constituted as per the 52nd Senate Meeting Notice (Ref. NITP/RO/64/2026)"
+    >
+      <AdminSectionGrid
+        title="Chairman"
+        members={chairman}
+        singleCenter
+      />
+      <AdminSectionGrid
+        title="Members — The Professors"
+        members={professors}
+      />
+      <AdminSectionGrid
+        title="Special Invitees — All Head of the Departments"
+        members={specialInvitees}
+        loading={directory.loading && specialInvitees.length === 0}
+        skeletonCount={6}
+      />
+      <AdminSectionGrid
+        title="Members — Educationists of Repute"
+        members={educationists}
+      />
+      <AdminSectionGrid
+        title="Secretary to Senate"
+        members={secretary}
+        singleCenter
+      />
+    </AdminPageShell>
   );
 };
-
-
-
-
 
 export default SenatePage;
