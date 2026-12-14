@@ -1,24 +1,16 @@
 .admincarddiv {
-  display: flex;
-  padding: 5rem;
-  row-gap: 30px;
-  height: auto;
-  align-items: flex-start;
-  justify-content: space-evenly;
-  flex-direction: row;
-  flex-wrap: wrap;
-  overflow: scroll;
-  align-content: flex-start;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
 }
-@media (max-width: 768px) {
+
+@media (max-width: 640px) {
   .admincarddiv {
-    margin: 0px;
-    row-gap: 25px;
-    padding: 0px;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem 0.5rem 2rem;
   }
 }
