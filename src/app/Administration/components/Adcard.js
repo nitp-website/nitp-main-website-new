@@ -23,7 +23,7 @@ const Adcard = ({ name, designation, type, department, email, image, url }) => {
             <img
               src={image}
               alt={displayName}
-              className="w-14 h-14 rounded-full object-cover border border-gray-200 bg-gray-50"
+              className="w-14 h-14 rounded-full object-cover object-top border border-gray-200 bg-gray-50"
             />
           ) : (
             <div className="w-14 h-14 rounded-full bg-[#F8F0EE] border border-red-100 flex items-center justify-center text-[#8B3A32]">
