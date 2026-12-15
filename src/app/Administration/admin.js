@@ -86,6 +86,8 @@ const BOG = [
     name: "Shri Ashok Kumar Modi",
     designation: "Chief Managing Director, Eden Group, Kolkata",
     type: "Chairperson",
+    image: "/ashok-modi.png",
+    url: "/Administration/ChairpersonBOG",
   },
   {
     name: "Prof. Pradip Kumar Jain",
