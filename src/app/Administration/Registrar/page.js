@@ -1,36 +1,52 @@
-import React from "react";
-import Admincard from "../Admincard"; 
-import "../style.css"
+"use client";
+import React, { useMemo } from "react";
+import AdminPageShell, { AdminSectionGrid } from "../components/AdminPageShell";
+import { getProfilePath, useAdminDirectory } from "../adminApi";
+
 const RegistrarPage = () => {
-  const RegistrarData = [
-    {
-      name: "Dr. Asit Narayan",
-      designation: "Registrar",
-      type:"registrar@nitp.ac.in"
+  const { officersList, loading } = useAdminDirectory();
+
+  const registrarData = useMemo(() => {
+    const apiRegistrar = (officersList || []).filter(
+      (o) =>
+        /^registrar$/i.test((o.designation || "").trim()) ||
+        (o.email || "").toLowerCase() === "registrar@nitp.ac.in"
+    );
+
+    if (apiRegistrar.length > 0) {
+      return apiRegistrar.map((o) => ({
+        name: o.name,
+        designation: o.designation || "Registrar",
+        department: "National Institute of Technology Patna",
+        email: o.email,
+        image: o.image,
+        type: o.email || "Registrar",
+        url: getProfilePath(o.email),
+      }));
     }
-  ]
+
+    return [
+      {
+        name: "Dr. Asit Narayan",
+        designation: "Registrar",
+        department: "National Institute of Technology Patna",
+        email: "registrar@nitp.ac.in",
+        type: "registrar@nitp.ac.in",
+        url: getProfilePath("registrar@nitp.ac.in"),
+      },
+    ];
+  }, [officersList]);
 
   return (
-    <div className="md:p-4 ">
-      <h1 className="text-2xl text-center pt-5 pb-7 md:pb-0 md:pt-10 text-red-900 font-bold	">Registrar</h1>
-      <div className="admincarddiv items-center justify-center ">
-        {RegistrarData.map((item, idx) => (
-          <div key={idx}>
-            <Admincard
-              name={item.name}
-              designation={item.designation}
-              type={item.type}
-              
-            />
-          </div>
-        ))}
-      </div>
-    </div>
+    <AdminPageShell title="Registrar">
+      <AdminSectionGrid
+        members={registrarData}
+        loading={loading && registrarData.length === 0}
+        skeletonCount={1}
+        singleCenter
+      />
+    </AdminPageShell>
   );
 };
-
-
-
-
 
 export default RegistrarPage;

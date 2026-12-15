@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FileText, CheckSquare, Users, Info, ShieldCheck, ArrowRight, Bell } from "lucide-react";
 import DepartmentNotify1 from "../../components/department/DepartmentNotify1.js";
-import { extractApiArray, getBackendApiUrl } from "@/lib/apiHelpers";
-import { getNoticeStartDate, isNoticeEndCrossed } from "@/lib/noticeHelpers";
+import { getBackendApiUrl } from "@/lib/apiHelpers";
+import { fetchAllNoticePages, getNoticeStartDate, isNoticeEndCrossed } from "@/lib/noticeHelpers";
 
 const EXAM_NOTICE_URL = getBackendApiUrl("/api/notice?type=exam");
 
@@ -51,28 +51,31 @@ export default function ExamPage() {
         const fetchExamNotices = async () => {
             try {
                 setLoadingNotices(true);
-                const fetchUrl = EXAM_NOTICE_URL.startsWith("http")
+                const baseEndpoint = EXAM_NOTICE_URL.startsWith("http")
                     ? EXAM_NOTICE_URL
                     : getBackendApiUrl(EXAM_NOTICE_URL);
 
                 let data = [];
                 try {
-                    const response = await axios.get(fetchUrl);
-                    data = extractApiArray(response);
+                    data = await fetchAllNoticePages(baseEndpoint);
                 } catch {
                     data = [];
                 }
 
                 if (!data || data.length === 0) {
                     const fallbackUrl = "https://admin.nitp.ac.in/api/notice?type=exam";
-                    const resFallback = await axios.get(fallbackUrl);
-                    data = extractApiArray(resFallback);
+                    data = await fetchAllNoticePages(fallbackUrl);
                 }
 
-                const validNotices = (data || []).filter(
-                    (notice) => notice.isVisible === 1 || notice.isVisible === undefined
-                );
-                const sorted = validNotices.sort((a, b) => {
+                const byId = new Map();
+                (data || []).forEach((notice) => {
+                    if (notice && (notice.isVisible === 1 || notice.isVisible === undefined)) {
+                        const key = notice.id ?? notice._id ?? `${notice.title}-${notice.timestamp}`;
+                        byId.set(String(key), notice);
+                    }
+                });
+
+                const sorted = Array.from(byId.values()).sort((a, b) => {
                     const timeA = getNoticeStartDate(a) || 0;
                     const timeB = getNoticeStartDate(b) || 0;
                     return timeB - timeA;
@@ -270,7 +273,7 @@ export default function ExamPage() {
                     <ShieldCheck className="text-red-800 shrink-0 mt-1" size={28} />
                     <div className="w-full">
                         <h3 className="text-lg font-bold text-red-950 mb-3">Important Links to Contact</h3>
-                        
+
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Email Contacts</h4>
