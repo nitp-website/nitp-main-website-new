@@ -20,9 +20,9 @@ const programs = [
     description:
       "The B.Tech in Mechatronics and Automation Engineering program integrates mechanical, electronics, computer science, and control engineering to prepare students for careers in designing and managing automated systems.",
     syllabus1:
-      "https://drive.google.com/file/d/1NM5J0mH-lqxBMl60yFJcFZLMat279uu1/view?usp=drive_link",
+      "https://drive.google.com/file/d/1q8BMlo4olvAHaXtSU84M5O1dp_aVx1wj/view?usp=drive_link",
     syllabus2:
-      "https://drive.google.com/file/d/1LeB0PWb5-TjbO5yCO5X2dbNt-nEljbBC/view?usp=drive_link"
+      "https://drive.google.com/file/d/1P1VPja1iw24gtflThjHujfQpkqXBfF5U/view?usp=sharing"
     },
   {
     title: "Ph.D. in Mechatronics and Automation Engineering",

@@ -4,19 +4,14 @@ import timeTableData from '../../TimeTable.json';
 
 
 function Page() {
-    const cseTimeTable = timeTableData.find(
-        (item) => item.name === 'Computer Science and Engineering'
+    const cseTimeTables = timeTableData.filter((item) =>
+        item.name.startsWith('Computer Science and Engineering')
     );
-    const timeTableLink = cseTimeTable ? cseTimeTable.url : '#';
 
-    const data = [
-        {
-            name: cseTimeTable.name,
-            link: cseTimeTable.url, // you can keep 'link' here if your UI expects it
-        },
-    ];
-
-    console.log(timeTableLink);
+    const data = cseTimeTables.map((item) => ({
+        name: item.name,
+        link: item.url,
+    }));
 
     return (
         <div className="bg-white text-black">

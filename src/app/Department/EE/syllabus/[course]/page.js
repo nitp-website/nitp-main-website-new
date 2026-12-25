@@ -8,6 +8,10 @@ const BTechSyllabus = () => {
             link: "https://drive.google.com/file/d/1iFYu-J-MLP9EmCDdgN_gm8fsxAAtBtAP/view?usp=sharing",
         },
         {
+            course: "Open Electives Course Structure and Detailed Syllabus ",
+            link: "https://docs.google.com/document/d/1KIOedv6OU8Z3s5ERKU0PtVnwtICQFb_e/edit?usp=drive_link&ouid=105912413414551043045&rtpof=true&sd=true",
+        },
+        {
             course: "B.Tech Course Structure (2023-24) Onwords",
             link: "https://drive.google.com/file/d/1Cu_x0ggRYgwnEGXPknbq6uMPtPN0lWlw/view?usp=sharing",
         },

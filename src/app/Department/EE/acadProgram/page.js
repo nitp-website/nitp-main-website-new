@@ -67,6 +67,19 @@ const programs = [
       "The Department offers Ph.D. in Electrical Engineering. Admission is through an institute-level examination. The program is research-based, allowing students to work on cutting-edge topics under faculty guidance.",
     links: [{ name: "Curriculum / Syllabus", url: "/Department/EE/syllabus/phd" }],
   },
+  {
+    title: "Open Electives Offered by Department of Electrical Engineering ",
+    degree: "",
+    duration: "",
+    description:
+      "Course structure and detailed syllabus for the open electives offered by the Department of Electrical Engineering, effective from the academic session 2025-26 (July–Dec 2025).",
+    links: [
+      {
+        name: "Course Structure & Syllabus (2025-26 onwards)",
+        url: "https://docs.google.com/document/d/1KIOedv6OU8Z3s5ERKU0PtVnwtICQFb_e/edit?usp=drive_link&ouid=105912413414551043045&rtpof=true&sd=true",
+      },
+    ],
+  },
 ];
 
 const EEAcadProgrampage = () => {
